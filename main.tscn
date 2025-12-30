@@ -1,3 +1,21 @@
-[gd_scene format=3 uid="uid://di86ccqsvri3y"]
+[gd_scene load_steps=2 format=3 uid="uid://di86ccqsvri3y"]
+
+[ext_resource type="Script" path="res://GestureController.gd" id="1_script"]
 
 [node name="Main" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Line2D" type="Line2D" parent="."]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Label" type="Label" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 64
+text = "Draw something!"
+horizontal_alignment = 1
+vertical_alignment = 1
