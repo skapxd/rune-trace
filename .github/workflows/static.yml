@@ -36,7 +36,7 @@ jobs:
       - name: Setup Export Templates
         if: steps.cache-templates.outputs.cache-hit != 'true'
         run: |
-          mkdir -p ~/.local/share/godot/export_templates
+          mkdir -p ~/.local/share/godot/export_templates/4.5.1.stable
           wget https://github.com/godotengine/godot/releases/download/4.5.1-stable/Godot_v4.5.1-stable_export_templates.tpz
           unzip Godot_v4.5.1-stable_export_templates.tpz
           mv templates/* ~/.local/share/godot/export_templates/4.5.1.stable/
