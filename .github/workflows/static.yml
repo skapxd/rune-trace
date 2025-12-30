@@ -26,7 +26,15 @@ jobs:
           version: 4.5.1
           use-dotnet: false
 
+      - name: Cache Export Templates
+        id: cache-templates
+        uses: actions/cache@v4
+        with:
+          path: ~/.local/share/godot/export_templates
+          key: godot-export-templates-${{ env.GODOT_VERSION }}
+
       - name: Setup Export Templates
+        if: steps.cache-templates.outputs.cache-hit != 'true'
         run: |
           mkdir -p ~/.local/share/godot/export_templates
           wget https://github.com/godotengine/godot/releases/download/4.5.1-stable/Godot_v4.5.1-stable_export_templates.tpz
